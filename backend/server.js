@@ -14,6 +14,7 @@ app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'src/uploads')));
 
 // Routes
+app.use('/api/upload', require('./src/routes/upload'))
 app.use('/api/auth', require('./src/routes/auth'));
 app.use('/api/workers', require('./src/routes/workers'));
 app.use('/api/jobs', require('./src/routes/jobs'));

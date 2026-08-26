@@ -11,7 +11,18 @@ export default function WorkerCard({ worker }) {
   return (
     <div className="w-card" onClick={() => navigate(`/worker/${worker._id}`)}>
       <div className={`avatar ${avClass}`}>
-        {worker.name[0]}
+        <div className={`avatar ${avClass}`}>
+  {worker.profilePhoto ? (
+    <img
+      src={worker.profilePhoto}
+      alt={worker.name}
+      style={{ width:'100%', height:'100%', objectFit:'cover', borderRadius:'16px' }}
+    />
+  ) : (
+    worker.name[0]
+  )}
+  <div className={`online-dot ${worker.isAvailable ? '' : 'busy-dot'}`}/>
+</div>
         <div className={`online-dot ${worker.isAvailable ? '' : 'busy-dot'}`}/>
       </div>
 

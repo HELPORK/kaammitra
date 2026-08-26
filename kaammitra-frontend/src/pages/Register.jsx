@@ -41,6 +41,38 @@ export default function Register() {
     }
   }
 
+  const [photo, setPhoto] = useState(null)
+const [photoPreview, setPhotoPreview] = useState(null)
+const [uploading, setUploading] = useState(false)
+
+const handlePhotoSelect = (e) => {
+  const file = e.target.files[0]
+  if (!file) return
+  setPhoto(file)
+  setPhotoPreview(URL.createObjectURL(file))
+}
+
+const uploadPhoto = async (userId) => {
+  if (!photo) return null
+  setUploading(true)
+  try {
+    const formData = new FormData()
+    formData.append('photo', photo)
+    const token = localStorage.getItem('km_token')
+    const res = await fetch('/api/upload/profile-photo', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: formData
+    })
+    const data = await res.json()
+    return data.url
+  } catch {
+    return null
+  } finally {
+    setUploading(false)
+  }
+}
+
   return (
     <div className="page-wrap">
       <div className="form-header" style={{ background:'linear-gradient(135deg,#FF6B00,#FF8C38)' }}>
@@ -50,8 +82,32 @@ export default function Register() {
 
       <div className="form-body">
         <div className="photo-upload" onClick={() => toast('Photo upload feature aayega! 📸')}>
+        
+        <div style={{ textAlign:'center', marginBottom:'16px' }}>
+  <label htmlFor="photoInput" style={{ cursor:'pointer' }}>
+    <div className="photo-upload">
+      {photoPreview ? (
+        <img
+          src={photoPreview}
+          alt="preview"
+          style={{ width:'100%', height:'100%', objectFit:'cover', borderRadius:'20px' }}
+        />
+      ) : (
+        <>
           <span style={{ fontSize:'1.5rem' }}>📷</span>
           Photo Upload Karo
+        </>
+      )}
+    </div>
+  </label>
+  <input
+    id="photoInput"
+    type="file"
+    accept="image/*"
+    style={{ display:'none' }}
+    onChange={handlePhotoSelect}
+  />
+</div>
         </div>
 
         <div className="inp-group">

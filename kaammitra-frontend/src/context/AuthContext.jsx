@@ -6,7 +6,14 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem('km_user')
-    return saved ? JSON.parse(saved) : null
+
+    try {
+      return saved ? JSON.parse(saved) : null
+    } catch (error) {
+      console.error('Invalid km_user in localStorage:', error)
+      localStorage.removeItem('km_user')
+      return null
+    }
   })
   const [loading, setLoading] = useState(false)
 

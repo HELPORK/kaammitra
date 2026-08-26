@@ -81,9 +81,8 @@ const uploadPhoto = async (userId) => {
       </div>
 
       <div className="form-body">
-        <div className="photo-upload" onClick={() => toast('Photo upload feature aayega! 📸')}>
-        
-        <div style={{ textAlign:'center', marginBottom:'16px' }}>
+        <div className="photo-upload">
+        <div>
   <label htmlFor="photoInput" style={{ cursor:'pointer' }}>
     <div className="photo-upload">
       {photoPreview ? (
